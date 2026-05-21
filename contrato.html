@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato de Renovação Estelar</title>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'League Spartan', sans-serif;
+            overflow-x: hidden;
+         
+            background-image: 
+                radial-gradient(1px 1px at 25px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 75px 120px, #ffd166, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 150px 230px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+        }
+
+        .btn-voltar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            color: #ffd166;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: 0.3s ease;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .btn-voltar:hover {
+            background: #ffd166;
+            color: #000;
+        }
+
+        
+        .intro-space {
+            height: 75vh;
+            perspective: 280px;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .crawl-content {
+            position: absolute;
+            width: 90%;
+            max-width: 650px;
+            text-align: justify;
+            color: #ffd166;
+            font-size: 1.8rem;
+            font-weight: 700;
+           
+            animation: crawlAnimation 25s linear infinite;
+            transform-origin: 50% 100%;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        @keyframes crawlAnimation {
+            0% { 
+                top: 100%; 
+                transform: rotateX(22deg) translateY(0); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 1; 
+            }
+            90% { 
+                opacity: 1; 
+            }
+            100% { 
+                top: -120%; 
+                transform: rotateX(22deg) translateY(-1200px); 
+                opacity: 0; 
+            }
+        }
+
+        
+        .contract-section {
+            padding: 60px 20px 120px 20px;
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contract-header {
+            color: #ffd166;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 70px;
+            font-weight: 900;
+        }
+
+        .clause-item {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .clause-item h3 {
+            color: #ffd166;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .clause-item p {
+            color: #e0e0e0;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        
+        .signature-area {
+            margin-top: 90px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-assinatura {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 209, 102, 0.4);
+            color: #ffd166;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 10px;
+            width: 100%;
+            max-width: 320px;
+            outline: none;
+            margin-bottom: 20px;
+            font-weight: 400;
+            font-family: 'League Spartan', sans-serif;
+        }
+
+        .btn-assinar {
+            background: transparent;
+            border: 1px solid #ffd166;
+            color: #ffd166;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 700;
+            font-family: 'League Spartan', sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn-assinar:hover {
+            background: rgba(255, 209, 102, 0.1);
+        }
+
+        .name-display {
+            font-size: 2.2rem;
+            color: #ffd166;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: none; 
+            animation: appear 0.5s ease forwards;
+        }
+
+        .signature-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #5c5c70;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<audio id="musica-tema" src="musicastarwars.mp3.mp3" loop></audio>
+
+    <a href="index.html" class="btn-voltar">← Voltar</a>
+
+    <button id="btn-player" class="player-audio" onclick="controlarMusica()">
+        <span id="icone-player">▶ PLAY SOM</span>
+    </button>
+
+   
+    <a href="index.html" class="btn-voltar">Voltar para casa</a>
+
+    <div class="intro-space">
+        <div class="crawl-content">
+            <p style="text-align: center; font-size: 1.4rem; margin-bottom: 15px; letter-spacing: 4px; font-weight: 400;">Episódio X</p>
+            <h2 style="text-align: center; font-size: 2.8rem; margin-bottom: 45px; letter-spacing: 3px; font-weight: 900;">A RENOVAÇÃO</h2>
+            <p>Após 10 meses de navegação conjunta, a Aliança alcançou um estado de harmonia absoluta.</p><br>
+            <p>Atravessamos campos de asteroides e superamos as forças do cansaço diário com o nosso amor e conversas profundas.</p><br>
+            <p>Depois de tantos beijinhos, encontros e risadas milhares de filmes no letterboxx, cá estamos nós, fazendo votos para o futuro.</p><br>
+            <p>Feliz 10 meses para meu dengo, que me faz surtar sempre mas eu o amo tanto, adoro tu ernane bentes.</p><br>
+            <p>Um novo ciclo se inicia, e com ele, a promessa de que a luz deste amor continuará a guiar nossos caminhos através das estrelas...</p>
+        </div>
+    </div>
+
+    <section class="contract-section">
+        <h1 class="contract-header">Contrato de Cooperação Estelar</h1>
+
+        <div class="clause-item">
+            <h3>Cláusula I: Lealdade Absoluta</h3>
+            <p>Fica decretado que o carinho "( e as cosquinhas na barriga )" serão mantidos em estoque ilimitado para combater qualquer força do lado sombrio, e o beijo de baiacu estrá retirado da jogada.</p>
+        </div>
+
+        <div class="clause-item">
+            <h3>Cláusula II: Missões Conjuntas</h3>
+            <p>O parceiro assinará o compromisso de participação ativa em missões de exploration quando sua parceira de work estiver mal, na qual deverá passar o dia todo com ela 24 hrs juntos. Além de sair juntos e ter o nosso dia da semana sempre, caso ocorra imprevisto o parceiro deverá passar 1 semana toda indo ver a dona galaxia.</p>
+        </div>
+
+        <div class="clause-item">
+            <h3>Cláusula III: Validade</h3>
+            <p>Este acordo não possui data de expiração, renovando-se automaticamente a cada sorriso compartilhado e a cada mês comemorado, cada toque e beijo dado, lembrando que tudo do primeiro contrato vale em dobro agora, caso tenha objeção não pode ser alterado, lembrando que a dona galaxia é extramente ciumenta e o seu parceiro não pode postar foto com outras manas da galaxia, adiante poderá tirar dúvidas com a rainha da galaxiaaaa sobre o contrato.</p>
+        </div>
+
+      <div class="signature-area">
+            <div id="form-assinatura" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <input type="text" id="campo-nome" class="input-assinatura" placeholder="Digite seu nome comandante...">
+                <button class="btn-assinar" style="margin-bottom: 25px;" onclick="confirmarAssinatura()">Confirmar Assinatura</button>
+            </div>
+
+            <div id="nome-assinado" class="name-display"></div>
+            <div class="signature-label" style="margin-top: 15px;">Assinatura Digital do Jedi Babadeiro Galáctico</div>
+        </div>
+    </section>
+<script>
+    // Função para tocar e pausar a música
+    function controlarMusica() {
+        var audio = document.getElementById('musica-tema');
+        var icone = document.getElementById('icone-player');
+
+        if (audio.paused) {
+            audio.play();
+            icone.innerText = "⏸ PAUSE";
+        } else {
+            audio.pause();
+            icone.innerText = "▶ PLAY SOM";
+        }
+    }
+
+    // A função de assinatura que você já tem continua aqui embaixo...
+    function confirmarAssinatura() {
+        var nomeDigitado = document.getElementById('campo-nome').value;
+        if (nomeDigitado.trim() === "") {
+            nomeDigitado = "Meu Comandante";
+        }
+        document.getElementById('form-assinatura').style.display = 'none';
+        var containerNome = document.getElementById('nome-assinado');
+        containerNome.innerText = nomeDigitado;
+        containerNome.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
